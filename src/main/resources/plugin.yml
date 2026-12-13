@@ -1,0 +1,47 @@
+name: AsuwiRide
+version: '${project.version}'
+main: me.asuwiride.AsuwiRidePlugin
+api-version: '1.20'
+description: 让玩家可以骑乘在其他玩家身上（可叠多层），支持开关、冷却与多种自动下车保护。
+authors: [ asuwi ]
+
+commands:
+  ride:
+    description: 骑到其他玩家身上 / 从对方身上下来
+    usage: |
+      /ride <玩家>        骑到该玩家身上
+      /ride              从当前坐骑上下来
+      /ride toggle [玩家] 允许/禁止被别人骑
+      /ride list         查看谁骑在谁身上
+      /ride reload       重载配置
+    aliases: [ qc, pride, asuwiride ]
+
+  carry:
+    description: 把某个玩家背到背上 / 把背上的人放下
+    usage: |
+      /carry <玩家>      把对方背到背上
+      /carry            放下背上的人
+    aliases: [ br, beiren, asuwicarry ]
+
+permissions:
+  asuwiride.use:
+    description: 允许用 /ride 进入右键选择模式、以及在骑着时下车
+    default: true
+  asuwiride.direct:
+    description: 允许直接 /ride <玩家>、/carry <玩家> 指定目标（默认关闭，只能右键选择）
+    default: false
+  asuwiride.admin:
+    description: 允许强制 /ride <骑手> <被骑者>、/carry <背人者> <被背者>，以及 /ride toggle <玩家>、/carry toggle <玩家>
+    default: op
+  asuwiride.toggle:
+    description: 允许用 /ride toggle、/carry toggle 开关「是否允许被别人骑 / 背」
+    default: true
+  asuwiride.list:
+    description: 允许用 /ride list 查看当前的骑乘关系
+    default: true
+  asuwiride.reload:
+    description: 允许用 /ride reload 重载配置
+    default: op
+  asuwiride.carry:
+    description: 允许用 /carry 进入右键选择模式、背人 / 放下
+    default: true

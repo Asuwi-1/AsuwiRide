@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>me.asuwiride</groupId>
+    <artifactId>AsuwiRide</artifactId>
+    <version>2.3.5</version>
+    <packaging>jar</packaging>
+
+    <name>AsuwiRide</name>
+    <description>让玩家可以骑乘在其他玩家身上的 Minecraft 服务端插件（中/英双语）</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 用 17 编译，1.20/1.21 的服务端（Java 17/21）都能直接跑 -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- 默认语言与产物后缀：中文版 zh_cn/zh，英文版由 -Plang-en 切换 -->
+        <lang.default>zh_cn</lang.default>
+        <lang.suffix>zh</lang.suffix>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!--
+            只用了 Bukkit 基础 API，所以这个 jar 同时能在 Paper / Spigot / Purpur 上运行。
+            想针对更新的服务端 API 编译，只改这里的版本号即可（例如 1.21.1-R0.1-SNAPSHOT），
+            同时把 plugin.yml 里的 api-version 一起改掉。
+        -->
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>1.20.1-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>AsuwiRide-${project.version}-${lang.suffix}</finalName>
+
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint:deprecation</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifestEntries>
+                            <Implementation-Title>${project.name}</Implementation-Title>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- 英文默认版：mvn clean package -Plang-en -->
+        <profile>
+            <id>lang-en</id>
+            <properties>
+                <lang.default>en_us</lang.default>
+                <lang.suffix>en</lang.suffix>
+            </properties>
+        </profile>
+    </profiles>
+</project>
