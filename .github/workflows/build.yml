@@ -13,25 +13,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      # 26.3 的 Paper API 需要 Java 25；用 JDK 25 也能编译出面向 1.20.1 的 Java 17 字节码
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
           cache: maven
 
-      # 中文默认版：首次生成的 config.yml 里 language: zh_cn
-      - name: Build (Chinese default)
-        run: mvn -B -ntp clean package
+      - name: Build 1.20.x jars
+        run: |
+          mvn -B -ntp clean package
+          mvn -B -ntp package -Plang-en
 
-      # 英文默认版：首次生成的 config.yml 里 language: en_us
-      - name: Build (English default)
-        run: mvn -B -ntp package -Plang-en
+      - name: Build 26.3 jars
+        run: |
+          mvn -B -ntp package -Pmc26
+          mvn -B -ntp package -Pmc26,lang-en
 
       - name: Collect jars
         run: |
           mkdir -p dist
-          cp target/AsuwiRide-*-zh.jar target/AsuwiRide-*-en.jar dist/
+          cp target/AsuwiRide-*.jar dist/
           ls -l dist
 
       - name: Upload artifacts

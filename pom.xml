@@ -6,7 +6,7 @@
 
     <groupId>me.asuwiride</groupId>
     <artifactId>AsuwiRide</artifactId>
-    <version>2.3.5</version>
+    <version>2.3.6</version>
     <packaging>jar</packaging>
 
     <name>AsuwiRide</name>
@@ -14,11 +14,16 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- 默认面向 1.20.1；用 -Pmc26 切到 26.3（需要 JDK 25） -->
+        <paper.version>1.20.1-R0.1-SNAPSHOT</paper.version>
+        <api.version>1.20</api.version>
         <!-- 用 17 编译，1.20/1.21 的服务端（Java 17/21）都能直接跑 -->
         <maven.compiler.release>17</maven.compiler.release>
         <!-- 默认语言与产物后缀：中文版 zh_cn/zh，英文版由 -Plang-en 切换 -->
         <lang.default>zh_cn</lang.default>
         <lang.suffix>zh</lang.suffix>
+        <!-- 附加到产物名里的版本标记（如 -mc26.3），默认空 -->
+        <mc.suffix></mc.suffix>
     </properties>
 
     <repositories>
@@ -37,13 +42,13 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.20.1-R0.1-SNAPSHOT</version>
+            <version>${paper.version}</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
 
     <build>
-        <finalName>AsuwiRide-${project.version}-${lang.suffix}</finalName>
+        <finalName>AsuwiRide-${project.version}${mc.suffix}-${lang.suffix}</finalName>
 
         <resources>
             <resource>
@@ -86,6 +91,16 @@
             <properties>
                 <lang.default>en_us</lang.default>
                 <lang.suffix>en</lang.suffix>
+            </properties>
+        </profile>
+        <!-- Minecraft 26.3（Paper 26.3，需要 JDK 25）：mvn clean package -Pmc26 -->
+        <profile>
+            <id>mc26</id>
+            <properties>
+                <paper.version>26.3.build.273-stable</paper.version>
+                <api.version>26.3</api.version>
+                <maven.compiler.release>25</maven.compiler.release>
+                <mc.suffix>-mc26.3</mc.suffix>
             </properties>
         </profile>
     </profiles>

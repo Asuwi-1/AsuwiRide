@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.6
+
+- 新增 Minecraft 26.3 构建：`mvn package -Pmc26`（Paper API 26.3，Java 25，`api-version: 26.3`），产物 `AsuwiRide-<版本>-mc26.3-{zh,en}.jar`。
+- 构建参数化：`pom.xml` 的 `paper.version` / `api.version` / `mc.suffix` 由 profile 控制，普通构建仍是 1.20.1 API + Java 17 字节码。
+- GitHub Actions 改为用 JDK 25 同时构建 1.20.x 与 26.3 共四个 jar。
+- 已在 Paper 26.3（Java 25）上验证加载、命令与配置生成；骑乘动作未在 26.3 上实测（测试机器人不支持 26.3 协议）。
+
 ## 2.3.5
 
 - 修复：蝌蚪座椅会长大变成青蛙（变态会产生新实体，丢失标签和隐形标记，导致残留显形）。现在所有座椅都会锁定年龄。

@@ -1,7 +1,7 @@
 name: AsuwiRide
 version: '${project.version}'
 main: me.asuwiride.AsuwiRidePlugin
-api-version: '1.20'
+api-version: '${api.version}'
 description: 让玩家可以骑乘在其他玩家身上（可叠多层），支持开关、冷却与多种自动下车保护。
 authors: [ asuwi ]
 

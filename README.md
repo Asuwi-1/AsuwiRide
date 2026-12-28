@@ -22,12 +22,13 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 服务端 | Paper / Spigot / Purpur 1.20.1 及以上（含 1.21.x） |
-| Java | 17 及以上 |
+| 服务端（普通构建） | Paper / Spigot / Purpur 1.20.x；1.21.x 理论可用（未实测） |
+| 服务端（`-mc26.3` 构建） | Paper / Purpur 26.3 |
+| Java | 普通构建需 Java 17+；`-mc26.3` 构建需 Java 25（26.x 服务端本身要求 Java 25） |
 | 依赖 | 无（只用服务端自带 API） |
 
-插件用 1.20.1 的 API 编译，并声明 `api-version: 1.20`，所以在 1.21.x 服务端上可以直接加载。
-想用最新的 API 编译，改 `pom.xml` 里的 `paper-api` 版本，并同步修改 `src/main/resources/plugin.yml` 的 `api-version` 即可。
+普通构建用 1.20.1 的 API 编译、声明 `api-version: 1.20`，在 1.20.x 上正常加载，在 1.21.x 和 26.3 上也能加载并响应命令（26.3 上只做了加载/命令测试，没有做完整的骑乘实测）。
+`-mc26.3` 构建用 Paper 26.3 的 API 和 Java 25 编译、声明 `api-version: 26.3`，面向 26.3 服务端。
 
 ## 安装
 
@@ -379,23 +380,29 @@ node bots.js Alice Bob        # 服务端需要 online-mode=false
 
 ## 构建
 
-需要 JDK 17 和 Maven：
+需要 Maven；普通构建用 JDK 17+，26.3 构建需要 JDK 25：
 
 ```bash
-# 中文默认版：AsuwiRide-<版本>-zh.jar
+# 1.20.x 中文版：AsuwiRide-<版本>-zh.jar
 mvn clean package
 
-# 英文默认版：AsuwiRide-<版本>-en.jar
+# 1.20.x 英文版：AsuwiRide-<版本>-en.jar
 mvn package -Plang-en
+
+# 26.3 中文版：AsuwiRide-<版本>-mc26.3-zh.jar（需要 JDK 25）
+mvn clean package -Pmc26
+
+# 26.3 英文版：AsuwiRide-<版本>-mc26.3-en.jar
+mvn package -Pmc26,lang-en
 ```
 
-产物在 `target/` 下。两个 jar 功能完全相同，只有首次生成的 `config.yml` 里 `messages.language` 默认值不同。
+产物在 `target/` 下。同一服务端版本的两个 jar 功能完全相同，只有首次生成的 `config.yml` 里 `messages.language` 默认值不同；`-mc26.3` 构建用 Paper 26.3 API 编译（`api-version: 26.3`，Java 25 字节码）。
 
-推送 `v*` 标签（如 `v2.3.5`）时，GitHub Actions 会自动构建两个 jar 并创建 Release：
+推送 `v*` 标签（如 `v2.3.6`）时，GitHub Actions 会用 JDK 25 构建全部四个 jar 并创建 Release：
 
 ```bash
-git tag v2.3.5
-git push origin v2.3.5
+git tag v2.3.6
+git push origin v2.3.6
 ```
 
 ## 源码与反馈
